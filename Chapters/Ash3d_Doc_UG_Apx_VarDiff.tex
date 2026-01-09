@@ -9,7 +9,7 @@ depend on local atmospheric conditions.
 The basic approach is to recognize that the atmosphere is stratified and can be divided into
 several layers, within which the fundamental length-scale of turbulent mixing varies.
 Broadly speaking, the atmosphere can be divided based on the temperature structure,
-with the lowest level (the troposphere) consisting of a temperature profile that
+with the lowest level (the troposphere) consisting of a temperature that
 decreases with altitude. This layer is characterized by strong vertical mixing and
 contains the majority of the mass of the atmosphere and nearly all the atmospheric
 water, essentially all the `weather' \cite{WallaceHobbs1977}.
@@ -35,7 +35,7 @@ For the purposes of volcanic ash transport modeling, we focus on the troposphere
 its sublayers as well as the stratosphere.
 The primary layer of interest within the troposphere is the bottom layer
 of the atmosphere where conditions are 
-is effected by the surface. This layer is called the `atmospheric boundary layer' or
+affected by the surface. This layer is called the `atmospheric boundary layer' or
 `planetary boundary layer' and is generally several hundred to a few thousand meters thick.
 The thickness depends on several factors such as the latitude or the solar heating and
 radiative cooling of the surface, as well as the temperature profile.
@@ -52,7 +52,7 @@ diffusivity.
 The primary driver of vertical mixing in the troposphere is the buoyant instability of a parcel
 of air with respect to vertical perturbations in position. This can be quantified
 by the dimensionless Richardson number, which is the ratio of the production of turbulent
-kinetic energy via buoyancy to the production due to vertical shear stress.
+kinetic energy via buoyancy to the production due to vertical gradients in horizontal shear stress.
 The buoyant and shear stress terms can be approximated by vertical gradients of velocities
 and virtual potential temperature resulting in a version of the Richardson number dependent on
 local gradients, given by
@@ -76,7 +76,7 @@ The potential temperature $\theta$ is given by:
 \end{equation}
 where $p_0$ is the reference pressure (1000 $\mathrm{mb}$), and $c_p$ is the specific heat at constant pressure.
 The vertical profile in potential temperature is useful in quickly determining if a region of the
-atmosphere is stable or not depending on if the lapse rate is super- or sub-adiabatic.
+atmosphere is stable or not depending on whether the lapse rate is super- or sub-adiabatic.
 
 The Richardson number also serves this purpose.
 The denominator of $\mathrm{Ri}$ is strictly positive (turbulence by shear flow) whereas the numerator can be either
@@ -85,14 +85,14 @@ stratified atmosphere, $\frac{\partial \theta}{\partial z}=0$.
 If $\frac{\partial \theta_v}{\partial z}<0$ (i.e. $\mathrm{Ri}_g<0$), then there is a super-adiabatic lapse rate
 and atmosphere is unstable with strong convection. In adiabatic conditions where
 $\frac{\partial \theta_v}{\partial z} \rightarrow 0$ (and $\mathrm{Ri}_g \rightarrow 0$),
-there is only mechanical turbulence. If $\frac{\partial \theta}{\partial z}>0$, then there
-is a sub-adiabatic lapse rate and the mechanical production of turbulence is diminished by
+there is only turbulence due to the shear term (denominator of Eq. \ref{VarDiff_Eq_Rig}). If $\frac{\partial \theta}{\partial z}>0$, then there
+is a sub-adiabatic lapse rate and the shear production of turbulence is diminished by
 the temperature stratification up until the Richardson number reaches a critical value,
 $\mathrm{Ri} = \mathrm{Ri}_c$, above which all mechanical turbulence is suppressed.
 
 Near the Earth's surface, the surface layer consists of the region in which turbulent fluxes,
 both heat and stress, are roughly constant (vary by less than 10\%). Generally, with the constant
-fluxes, variables in this surface layer can be characterized by a similarity solution as a function
+fluxes, variables in this surface layer can be characterized by a similarity solution, that is as a function
 of a few dimensionless groupings of variables. The Richardson number can be considered a dimensionless
 length by defining:
 \begin{equation}\label{VarDiff_Eq_ScaleHeight}
@@ -193,7 +193,7 @@ u_* = \frac{\kappa |u(z_r)|}{\ln \frac{z_r-d}{z_0} - \psi(\frac{z_r}{L})}
 \end{equation}
 Equation \ref{VarDiff_Eq_Ustar2} is only valid in the surface layer, within which
 $u_*$ and $L$ are constant for any pairing of $z_r$ and $u(z_r)$. If $u_*$ is not directly available
-from the NWP data, Ash3d attempts to read $u$ and $v$ at either then 2 or 10 meter levels then to
+from the NWP data, Ash3d attempts to read $u$ and $v$ at either the 2 or 10 meter levels, and then to
 use in Eq. \ref{VarDiff_Eq_Ustar2}. If these are also not provided, $u$ and $v$ from the largest
 pressure level are used.
 
@@ -276,7 +276,7 @@ K_h = C \Delta x \Delta y \sqrt{
 \end{equation}
 In practice, the Pielke model effectively de-emphasizes the ``tension'' term relative to
 the Smagorinski model. If the atmosphere is incompressible then $\nabla \cdot \mathbf{u}=u_{,x}+v_{,y}+w_{,z}=0$.
-If horizontal velocities are much larger that vertical velocities, then 
+If horizontal velocities are much larger than vertical velocities, then 
 $w_{,z}\approx 0$, or $u_{,x} \approx - v_{,y}$ and the Smagorinski tension is
 approximately $4 u_{,x}^2$ while the tension in the Pielke model is approximately $u_{,x}^2$.
 Both the Smagorinsky and Pielke models include the same sensitivity to simple shear, but
@@ -306,7 +306,7 @@ include the effects of buoyancy.
 \begin{equation}\label{VarDiff_Eq_Kz_FreAtmos}
 K_v = \ell_m^2 \frac{\partial \overline{u}}{\partial z}  \mathcal{F}(\mathrm{Ri})
 \end{equation}
-A widely used expression for the mixing length suggensted by Blackadar, $\ell_m$ follows the relation
+A widely used expression for the mixing length suggested by Blackadar, $\ell_m$ follows the relation
 \begin{equation}\label{VarDiff_Eq_MixLen}
 \frac{1}{\ell_m} = \frac{1}{\kappa z} + \frac{1}{\lambda_m}
 \end{equation}
@@ -317,7 +317,7 @@ values for $\lambda_m$ are 30-150 $\mathrm{m}$, which can be specified in the As
 %\begin{equation}
 %\ell_m = \frac{\kappa z}{1+ \frac{\kappa z}{\lambda_m}}
 %\end{equation}
-The stability function, $\mathcal{F}(\mathrm{Ri})$, supresses vertical diffusion for stable
+The stability function, $\mathcal{F}(\mathrm{Ri})$, suppresses vertical diffusion for stable
 ($\mathrm{Ri}>\mathrm{Ri}_c$)and weakly unstable ($0<\mathrm{Ri} < \mathrm{Ri}_c$) conditions,
 while promoting vertical diffusion in unstable conditions ($\mathrm{Ri}<0$).
 However, in unstable conditions, vertical mixing
