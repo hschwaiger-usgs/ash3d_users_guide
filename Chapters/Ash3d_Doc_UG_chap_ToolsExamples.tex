@@ -1,2 +1,201 @@
 \chapter{Additional tools/Examples}\label{ChapExtraToolExamples}
 
+\section{Additional Tools}
+
+\subsection{Ash3d\_ASCII\_check}
+
+% Ash3d_ASCII_check calculates the L2 norm of the difference between
+% two ESRI ASCII files. The expected usage is non-interactive via'
+% command-line arguments.
+%   Usage: Ash3d_ASCII_check file1 file2 (tol.; default=1.0e-7)
+% When used in this manner, output can be interpreted in shell scripts
+% and will look something like:
+% PASS :    0.0000000000000000     
+%  or 
+% FAIL :    8.1745926288664429E-003
+
+
+\subsection{Ash3d\_ASCII\_DepThin}
+
+% Ash3d_ASCII_DepThin calculates the deposit thickness as a function of vent distance
+% In calculating the Thick v Dist function, the distance from each cell-center
+% to the vent is calculated via the Haversine formula. The distance axis is binned
+% with bin-width of 1.4*dx. If a cell has a greater thickness than previously tested,
+% the T(d) value is replace so the final table represents the maximum thickness for
+% a given distance bin. The mas thickness vs. distance data are written out to the file
+% Tvd.dat and a gnuplot script written to Tvd.gnu. If gnuplot is found on the system,
+% a plot is automatically created to display the results (DepoThick_vs_distance.png).
+
+%Ash3d_ASCII_DepThin calculates the deposit thickness as a function
+%of distance from the vent. The expected usage is non-interactive via
+%command-line arguments.
+%  Usage: Ash3d_ASCII_DepThin file1 srcx srcy
+%where file1 is a ESRI ASCII deposit file and srcx, srcy are the
+%longitude and latitude of the vent. If gnuplot is available on the system
+%the data are plotted to file DepoThick_vs_distance.png
+%
+%      open(fid_script,file="Tvd.gnu",status='replace')
+%      write(fid_script,*)"set terminal pngcairo font 'sans,12' size 854,603"
+%      write(fid_script,*)"set origin 0, .10"
+%      write(fid_script,*)"set size 0.85, 0.9"
+%      write(fid_script,*)"set ylabel 'Deposit Thickness (mm)'"
+%      write(fid_script,*)"set xlabel 'Distance from vent (km)'"
+%      write(fid_script,*)"set output 'DepoThick_vs_distance.png'"
+%      write(fid_script,*)"set key off"
+%      write(fid_script,*)"plot 'Tvd.dat' using 1:2 with lines"
+%      close(fid_script)
+%
+%      write(gnucom,'(a18)')'gnuplot -p Tvd.gnu'
+
+
+\subsection{Ash3d\_NetCDF\_GenCTR}
+
+% This tool will recover the control file that was used (or could be used) from
+% an Ash3d NetCDF output file. This tool relies on some recent additions to
+% the NetCDF output file and may not work for older files.
+
+%Ash3d_NetCDF_GenCTR infile.nc
+% Writes out temp.inp
+
+%            write(outlog(io),*)'Ash3d_NetCDF_GenCTR is a tool used to read an Ash3d output NetCDF'
+%            write(outlog(io),*)'and recreate the ASCII control file used in generating that output'
+%            write(outlog(io),*)'file. This tool take a single argument and writes out temp.inp.'
+%            write(outlog(io),*)'  Usage: Ash3d_NetCDF_GenCTR 3d_tephra_fall.nc'
+
+
+\subsection{Ash3d\_ASCII\_GenCTR}
+
+% This tool reads a template Ash3d control file and a table of values, then
+% writes a new control file with the new values from the input table (identified
+% by run number) then writes a new control file.
+% The input file with the tablular values has the form:
+%
+%Table of run-dependent values used in the Nome mystery ash
+%run #    longitude  latitude
+%            deg.       deg.
+% 1     160.0      50.0
+% 2     160.0      52.0
+%
+% where the columns are labeled in line 2 and must be a subset of:
+%   run          Run
+%   year         Year           YYYY
+%   month        MM
+%   day          DD
+%   hour         HH.H
+%   start time
+%   Location
+%   lonLL
+%   latLL
+%   dxy
+%   dz
+%   longitude    srcx           lon_volcano
+%   latitude     srcy           lat_volcano
+%   duration     EDur
+%   plume height EPlmH
+%   volume       DRE            EVol
+%   width        gridwidth_e
+%   height       gridwidth_n
+%   m_fines
+%   mu_agg
+%
+%   Usage: Ash3d_ASCII_GenCTR template.inp table.dat runID'
+%   Output: ash3d_input.inp
+
+%            write(outlog(io),*)'Ash3d_ASCII_GenCTR is a tool used to modify an Ash3d control file'
+%            write(outlog(io),*)'using a table of parameter and a line number. This tool is normally'
+%            write(outlog(io),*)'run with command-line arguments.'
+%            write(outlog(io),*)'  Usage: Ash3d_ASCII_GenCTR template.inp input_table.txt runID'
+%            write(outlog(io),*)'where template.inp is a Ash3d control file with 1 source term'
+%            write(outlog(io),*)'      input_table.txt is a table of substitutions for a particular run'
+%            write(outlog(io),*)'      runID is the identifying line of the input table.'
+%            write(outlog(io),*)'input_table.txt should have the following format:'
+%            write(outlog(io),*)'Table of run-dependent values used in [Project Name]'
+%            write(outlog(io),*)'run #    longitude  latitude'
+%            write(outlog(io),*)'            deg.       deg.'
+%            write(outlog(io),*)' 1     160.0      50.0'
+%            write(outlog(io),*)' 2     160.0      52.0'
+%            write(outlog(io),*)' '
+%            write(outlog(io),*)' where the columns are labeled in line 2 and must be a subset of:'
+%            write(outlog(io),*)'   run          Run'
+%            write(outlog(io),*)'   year         Year        YYYY'
+%            write(outlog(io),*)'   month        MM'
+%            write(outlog(io),*)'   day          DD'
+%            write(outlog(io),*)'   hour         HH.H'
+%            write(outlog(io),*)'   start time'
+%            write(outlog(io),*)'   Location'
+%            write(outlog(io),*)'   lonLL'
+%            write(outlog(io),*)'   latLL'
+%            write(outlog(io),*)'   dxy'
+%            write(outlog(io),*)'   dz'
+%            write(outlog(io),*)'   longitude    srcx        lon_volcano'
+%            write(outlog(io),*)'   latitude     srcy        lat_volcano'
+%            write(outlog(io),*)'   duration     EDur'
+%            write(outlog(io),*)'   plume height EPlmH'
+%            write(outlog(io),*)'   volume       DRE         EVol'
+%            write(outlog(io),*)'   width        gridwidth_e'
+%            write(outlog(io),*)'   height       gridwidth_n'
+%            write(outlog(io),*)'   m_fines'
+%            write(outlog(io),*)'   mu_agg'
+%            write(outlog(io),*)' '
+%            write(outlog(io),*)'This tool with create a new control file: ash3d_input.inp'
+
+\subsection{Ash3d\_PostProc}
+
+%  This program is used for post-processing Ash3d output, primarily generating
+%  output products from the netcdf output file.  The normal output products
+%  available when running Ash3d, such as the kml files, 2-d ASCII output, 3-d
+%  binary or vertical profile data, are all reproducible from the netcdf
+%  output file using this program.  Additionally, this program can create kml,
+%  ASCII, binary, shapefiles or contour maps (in png format) for many 2d variables
+%  not available as options while running Ash3d.
+%
+%  If no command-line arguments are provided, the program will run interactivley,
+%  prompting the user for the name of the netcdf file to process, followed by
+%  the output variable to process, the output format and the time step (if processing
+%  a transient variable).
+%
+%  If one command-line argument is provided, it is assumed to be a control file
+%  that defines the input type and output products.  This allows the greatest flexibility.
+%
+%  If more than one command-line argument is given, this program expects the following:
+%    ./Ash3d_PostProc Ash3d_output.nc output_product_ID format_code [time_step]
+%  where output_product_ID is one of:
+%       0 custom (e.g. variable from user-defined module)
+%       1 full concentration array
+%       2 deposit granularity
+%       3 deposit thickness (mm time-series)
+%       4 deposit thickness (inches time-series)
+%       5 deposit thickness (mm final)
+%       6 deposit thickness (inches final)
+%       7 ashfall arrival time (hours)
+%       8 ashfall arrival at airports/POI (mm)
+%       9 ash-cloud concentration (mg/m3)
+%      10 ash-cloud height (km)
+%      11 ash-cloud bottom (km)
+%      12 ash-cloud load (T/km2 or )
+%      13 ash-cloud radar reflectivity (dBz)
+%      14 ash-cloud arrival time (hours)
+%      15 topography
+%      16 profile plots
+%  and format_code is one of:
+%       1 ASCII/ArcGIS
+%       2 KML/KMZ
+%       3 image/png
+%       4 binary
+%       5 shape file
+%  and time_step can optionally be provided for transient variables with -1 denoting
+%  the final time data.  For data products that require contours (shape files or
+%  contour plots), contour levels are defined in the module Output_Vars.
+%
+%  For example, to produce a contour map of ash-cloud arrival time:
+%   ./Ash3d_PostProc Ash3d_output.nc 14 3
+%
+%  To produce a shapefile for deposit thickness (in mm) at the second time step:
+%   ./Ash3d_PostProc Ash3d_output.nc 3 5 2
+
+\subsection{Ash3d\_GenASCII\_from\_table}
+
+\section{Examples}
+
+
+

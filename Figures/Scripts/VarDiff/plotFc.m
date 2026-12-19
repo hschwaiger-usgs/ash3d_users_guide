@@ -84,15 +84,15 @@ plot(Ri(:),Fc4(:),'m-',"linewidth",4);
 plot(Ri(:),Fc5(:),'k:',"linewidth",4);
 
 hold off;
-xlabel('Ri',"fontweight","bold","fontsize",20)
-ylabel('F',"fontweight","bold","fontsize",20)
-set(gca,"fontsize",20)
+xlabel('Ri',"fontweight","bold","fontsize",20);
+ylabel('F',"fontweight","bold","fontsize",20);
+set(gca,"fontsize",20);
 h=get (gcf, "currentaxes");
-set(h,"fontweight","bold","linewidth",2)
+set(h,"fontweight","bold","linewidth",2);
 
 h2=legend('Louis (1979)','Stull (1988)','Betts et al (1996)','Hong and Pan (1996)','Collins et al (2004)','location', 'northeast');
-set(h2,"fontweight","bold","fontsize",20)
-set(h2,"Box","off")
+set(h2,"fontweight","bold","fontsize",20);
+set(h2,"Box","off");
 
 print -dpng -color "-S700,500" Kz_Fc.png
 
