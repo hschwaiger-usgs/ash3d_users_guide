@@ -1205,8 +1205,8 @@ level & label & Description \\
 6& production  & Major program flow info\\
 7& essential   & Only start up and shutdown messages\\
 8& error       & No logging to stdout, only stderr (and logfile)\\
-9& silent      & No logging to stdout,stderr. Logfile written as normal\\
-10& dark       & No logging to stdout,stderr or logfile\\
+9& silent      & No logging to stdout, stderr; logfile written as normal\\
+10& dark       & No logging to stdout, stderr or logfile\\
 \hline
 \end{tabular}
 \caption{\label{tab:VerbosityLevels}Ash3d verbosity levels}
@@ -1225,6 +1225,20 @@ environment variable \texttt{ASH3DPLOT}=1-4, where 1 corresponds to DISLIN,
 for building shapefiles is gnuplot, but DISLIN can be used via:
 
 \texttt{ASH3DPLOT=1 ./Ash3d\_PostProc 3d\_tephra\_fall.nc 5 5}
+
+
+\paragraph{\texttt{ASH3DNOCHECK}:}
+To ensure that certain needed external programs are available before Ash3d issues
+a system call to execute the program (e.g. \texttt{zip} or \texttt{python}), each
+program is tested for existance and if it executes. This can cauese unnecessary
+delays if a program such as \texttt{matlab} is executed as a test. All checks on
+these external programs can be suppressed it this environment variable is set
+to \texttt{1}. For example, the following will command will issue system calls
+to python to generate a deposit plot, without checking if \texttt{python} or
+any other package is installed on the system.
+
+\texttt{ASH3DNOCHECK=1 ASH3DPLOT=6 ./Ash3d\_PostProc 3d\_tephra\_fall.nc 5 5}
+
 
 \paragraph{\texttt{OMP\_NUM\_THREADS}:}
 If Ash3d was compiled with OpenMP, then the number of threads available

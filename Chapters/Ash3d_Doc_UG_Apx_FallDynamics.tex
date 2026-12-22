@@ -13,13 +13,13 @@ specification of $C_d$, but generally are functions of $\mathrm{Re}$
 and are variations of the Stokes Law
 for spherical particle at low $\mathrm{Re}$.
 \begin{equation}
-C_d = \mathcal{F}(\mathrm{Re}) = \frac{24}{\mathrm{Re}}\label{EqCdStokes}
+C_d = \mathcal{F}(\mathrm{Re}) \sim \frac{24}{\mathrm{Re}}\label{EqCdStokes}
 \end{equation}
 The particle Reynolds number $\mathrm{Re}$, is given by 
 \begin{equation}
 \mathrm{Re}=\frac{v_s\rho_a d}{\eta_a}\label{EqReyn}
 \end{equation}
-where $\eta_a$ is the viscosity of air.  Given an arbitrary function
+where $\eta_a$ is the dynamic viscosity of air.  Given a functional form
 for $C_d$, the three equations \ref{EqFallVel} through \ref{EqReyn}
 require an iterative approach to solving for $v_s$.  Ash3d implements
 this solver by initializing the fall velocity to $1 \, \mathrm{m/s}$,
@@ -36,6 +36,8 @@ Sutherland's Law \cite[p.102, Eq.4.54]{Jacobson2005}
 \eta_a= 1.8325 \times 10^{-5} \left( \frac{416.16}{T+120}\right) 
 \left( \frac{T}{296.16}\right)^{1.5}
 \end{equation}
+This dynamic viscosity is in $\mathrm{\frac{kg}{m\,s}}$ with $T$ in
+Kelvin.
 
 For conditions where $\rho_a$
 is low and particle size is small, the mean free path of a molecule in the
@@ -48,20 +50,25 @@ C_c = 1+\mathrm{Kn}\left[\alpha+\beta \exp{\left(-\frac{\gamma}{\mathrm{Kn}}\rig
 where the particle Knudsen number is given by $\mathrm{Kn}=2 \lambda_a / d$.
 Ash3d uses values for the empirical coefficients $\alpha$, $\beta$, and
 $\gamma$ given by \cite[p.407, Eq.9.34]{Seinfeld2006}.
-The air mean free path, $\lambda_a$, is given by \cite[p.399, Eq.9.6]{Seinfeld06}:
+The air mean free path, $\lambda_a$, is given by \cite[p.399, Eq.9.6]{Seinfeld2006}:
 \begin{equation}
 \lambda_a = \frac{2 \eta_a}{P\sqrt{8M_B/\pi R T}}\label{EqLambda}
 \end{equation}
 
 For spherical particles in the low $\mathrm{Re}$ region,
-the Stokes fall model (\texttt{FV\_ID=5}) can be used, and $C_d$ is calculated
+the Stokes fall model (\texttt{FV\_ID=6}) can be used, and $C_d$ is calculated
 according to Eq. \ref{EqCdStokes}.  For non-spherical particles, Ash3d
-has implemented the Wilson and Huang model (with optional modifications for
-slip and following Pfeiffer et al) and the Ganser model.
+has implemented the Wilson and Huang model \cite{Wilson1979} (\texttt{FV\_ID=1}),
+the Pfeiffer et al. \cite{Pfeiffer2005} modification to the Wilson and Huang model
+(\texttt{FV\_ID=3})
+and the Ganser model \cite{Ganser1993} (\texttt{FV\_ID=4}). Corrections for slip
+flow can optionally be included with the Wilson and Huang model (\texttt{FV\_ID=2})
+and the Ganser model (\texttt{FV\_ID=5}). Slip correction is automatically included
+with \texttt{FV\_ID=6}.
 
 The Wilson and Huang model uses $C_d$ according to
 \begin{equation}
-C_d = \frac{24}{\mathrm{Re}}F^{-0.828}+2 \sqrt{1.07-F}\label{EqDragWH}
+C_d = \frac{24}{\mathrm{Re}} \left[F^{-0.828}+2 \right] \sqrt{1.07-F}\label{EqDragWH}
 \end{equation}
 where $F$ is a shape parameter for an ellipsoidal particle
 defined as the ratio of the average of the minor axes to the major axis of
@@ -99,7 +106,7 @@ The drag coefficient for the Ganser model is given by
 %($30\%$ to $>50\%$) of the total grain size distribution and noted that sedimentation
 %rates are observed to be be much faster than that predicted by Stokes Law.
 \begin{equation}\label{EqFVGansCd}
-C_d = \frac{24}{\mathrm{Re}K_1} \left( 1 + 0.1118 \left(\mathrm{Re} K_1 K_2 \right)^{0.6567}\right)
+C_d = \frac{24}{\mathrm{Re}} \left[ \frac{1 + 0.1118 \left(\mathrm{Re} K_1 K_2 \right)^{0.6567}}{K_1} \right]
 + \frac{0.4305 K_2}{1+ \frac{3305}{\mathrm{Re} K_1 K_2}}
 \end{equation}
 where the Stokes and Newton shape factors ($K_1$ and $K_2$, respectively)
@@ -130,12 +137,12 @@ a sphere of equivalent volume as
 \begin{equation}\label{EqDv}
 d_v = \sqrt[3]{ABC} = A \sqrt[3]{\beta \gamma}
 \end{equation}
-Then using the approximate formula for the surface area of an ellipsoid
+Then using the Knud Thomsen approximation for the surface area of an ellipsoid
 \begin{equation}\label{EqAreaEllipsoid}
 S \sim 4 \pi \sqrt[p]{\frac{(ab)^p + (ac)^p + (bc)^p}{3}}
 \end{equation}
 where $a$, $b$, and $c$ are the major, intermediate, and minor radii, and 
-$p \approx 1.6075$ \cite{WikiEllipse}.  This results in a sphericity of
+$p \approx 1.6075$.  This results in a sphericity of
 \begin{equation}\label{EqSpericity}
 \phi = \frac{A_{sphere}}{A_{particle}} =\left( \beta \gamma \right)^{\frac{2}{3}}
 \left[ \frac{\beta^p + \gamma^p + \left( \beta \gamma \right)^p}{3} \right]^{-\frac{1}{p}}
@@ -155,16 +162,39 @@ For this approximation to be valid, the density and viscosity of air must not
 be strongly non-linear between the meteorological grid nodes.
 
 \begin{figure}[htbp]
-\includegraphics[angle=0,scale=0.6]{Figures/Scripts/FallMech/FigFVd500.pdf}
-\parbox{15cm}{\caption{\label{FigFVd500}
-Wilson/Huang and Ganser models of fall velocity for $d=1\,\mathrm{mm}$
-with atmospheric conditions at $5\,\mathrm{km}$ height.}}
+\includegraphics[angle=0,scale=0.8]{Figures/Scripts/FallMech/Fig_FallVel.pdf}
+\parbox{15cm}{
+\caption{\label{FigFallVel}
+Comparison of fall velocity models of Stokes, Wilson/Huang and Ganser.
+Corrections due to slip-flow to the Stokes and WH models are shown in dashed lines.
+Atmospheric conditions used in
+calculating terminal velocities and mean free paths lengths are $T=-57.1\,^{\circ}\mathrm{C}$ and
+$P=250 \, \mathrm{mb}$.  These are the conditions measured at $10.3 \, \mathrm{km}$ in Anchorage on Aug.
+18, 1992.  Plot (a) shows Ganser and WH fall velocities for prolate particles
+($a=1.0$, $b=0.4$, $c=0.4$, $\Rightarrow F=0.4$)
+while plot (b) are for more equant particles
+($a=1.0$, $b=0.8$, $c=0.8$, $\Rightarrow F=0.8$).  In both plots, Stokes velocities are for spherical particles.
+Velocity increases due to Cunningham slip are less pronounced at lower elevations.  Plot (b) shows the range of
+particle sizes used in constraining the WH and Ganser models.}}
 \end{figure}
+
 \begin{figure}[htbp]
-\includegraphics[angle=0,scale=0.6]{Figures/Scripts/FallMech/FigFVd064.pdf}
+\includegraphics[angle=0,scale=0.8]{Figures/Scripts/FallMech/FigFV_d500.pdf}
 \parbox{15cm}{\caption{\label{FigFVd500}
-Wilson/Huang and Ganser models of fall velocity for $d=64\,\mathrm{\mu m}$
-with atmospheric conditions at $5\,\mathrm{km}$ height.}}
+Left plot shows the Wilson/Huang and Ganser models of fall velocity for $d=500\,\mathrm{\mu m}$
+with atmospheric conditions at $10\,\mathrm{km}$ height. For equant particles ($F=G=1$), the fall velocity
+for both models is approximately equal. Assuming ellipsoids with $B=C$, the Ganser model results in a slightly
+higher fall velocity, but when $C<B$ (pancakes), fall velocity is slower. The right plot is for the Ganser model
+as a function of $F$ and $G$ for these same conditions. In this plot, spheres are in the upper-right, pancakes
+in the lower right, and cigars in the upper left.}}
+\end{figure}
+
+\begin{figure}[htbp]
+\includegraphics[angle=0,scale=0.8]{Figures/Scripts/FallMech/FigFV_d064.pdf}
+\parbox{15cm}{\caption{\label{FigFVd064}
+Same as in Figure \ref{FigFVd500}, but for $d=64\,\mathrm{\mu m}$, also with
+atmospheric conditions at $10\,\mathrm{km}$ height. Again, except for spherical particles ($F=G=1$),
+the Ganser model results in faster fall velocities.}}
 \end{figure}
 
 

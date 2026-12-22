@@ -7,10 +7,10 @@ clear all;
 
 grav        =    9.81;        % m/s
 rho_ash     = 2000.0;         % kg/m^3
-d_0         =  500.0;
-%d_0         =   64.0;         % diameter of reference particle (in microns)
+%d_0         =  500.0;
+d_0         =   64.0;         % diameter of reference particle (in microns)
 % Get atmospheric conditions
-height =     5000.0; %m
+height =     10000.0; %m
 [Pres Temp rho_air eta_air lam_air] = Func_IntStdAtmos(height);
 
 f = linspace(0.01,1,100);
@@ -31,17 +31,25 @@ end
 
 [F,G] = meshgrid(f,g);
 figure;
-subplot(1,2,1),contour(g,f,Vf_gs)
-%subplot(1,2,1),surf(G,F,Vf_gs);
-shading interp
+subplot(1,2,1),plot(Vf_wh,f,'r-',Vf_gs(:,100),f,'b-',Vf_gs(:,50),f,'b--',Vf_gs(:,10),f,'b:')
+axis([0 0.6 0 1])
 axis square
+legend('W/H','Gan. (G=1.0)','Gan. (G=0.5)','Gan. (G=0.1)','Location','east')
+xlabel('V_s (m/s)')
+ylabel('F')
+
+colormap jet
+subplot(1,2,2),contour(g,f,Vf_gs)
+%subplot(1,2,2),surf(G,F,Vf_gs);
+shading interp
+axis([0 1 0 1 0 1])
+axis square
+c=colorbar
+%c.Label.String='V_s m/s'
+ylabel(c,'V_s m/s')
 xlabel('G')
 ylabel('F')
-subplot(1,2,2),plot(Vf_wh,f,'b-',Vf_gs(:,100),f,'r-',Vf_gs(:,50),f,'r--',Vf_gs(:,10),f,'r:')
-axis square
-legend('W/H','Ganser (G=1.0)','Ganser (G=0.5)','Ganser (G=0.1)')
-xlabel('V_s')
-ylabel('F')
+
 
 print('FigFV','-depsc')
 

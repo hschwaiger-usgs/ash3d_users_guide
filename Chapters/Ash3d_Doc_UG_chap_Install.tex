@@ -172,6 +172,9 @@ installed on your system, you can disable calls to it by setting \texttt{USEZIP 
  \texttt{USEPLPLOT = F}\\
  \texttt{USEGNUPLOT = T}\\
  \texttt{USEGMT = F}\\
+ \texttt{USEMATLAB = F}\\
+ \texttt{USEOCTAVE = F}\\
+ \texttt{USEPYTHON = F}\\
  These allow the inclusion of various plotting libraries to be build into the Ash3d
 post-processing tools, allowing the direct creation of plots from \texttt{Ash3d\_PostProc}.
 PLplot is often available as a distribution package and can be installed via:
@@ -184,7 +187,8 @@ on your system, it can be turned off by setting \texttt{USEGNUPLOT = F}.
 Generic Mapping Tools (GMT)
 is also typically used through temporary control files and system calls. Set \texttt{USEGMT}
 to \texttt{T} only to use the GMT Fortran bindings to the API. This currently is not
-fully functional.
+fully functional. MatLab/Octave and python can also be enabled if those programs are on your
+system.
  \item \texttt{LIMITER = LIM\_SUPERBEE}\\
 This variable controls which limiter is used in the advection routines. The
 superbee limiter performs very well and is the default, however other limiters
